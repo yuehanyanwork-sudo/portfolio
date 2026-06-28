@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuehan (Yoana) Yan · TikTok LIVE Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #000;
+  --white: #fff;
+  --red: #FE2C55;
+  --cyan: #25F4EE;
+  --gray-400: #888;
+  --gray-600: #444;
+  --surface: #111;
+  --card-border: #222;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #1a1a1a; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-name { font-family: 'Racing Sans One', cursive; font-size: 16px; color: var(--white); }
+
+/* Hamburger button */
+.nav-hamburger { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--gray-400); border-radius: 2px; transition: all 0.25s; }
+.nav-hamburger:hover span { background: var(--white); }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Slide-down menu */
+.nav-drawer { position: fixed; top: 56px; right: 0; width: 220px; background: rgba(8,8,8,0.98); backdrop-filter: blur(16px); border-left: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; border-radius: 0 0 0 10px; padding: 1rem 0; transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.4,0,0.2,1); z-index: 99; }
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer ul { list-style: none; }
+.nav-drawer ul li a { display: block; font-size: 13px; color: var(--gray-400); text-decoration: none; padding: 10px 1.5rem; transition: color 0.15s, background 0.15s; }
+.nav-drawer ul li a:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+
+/* Showcase submenu */
+.nav-showcase-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--gray-400); padding: 10px 1.5rem; cursor: pointer; transition: color 0.15s; user-select: none; }
+.nav-showcase-toggle:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+.nav-showcase-toggle .arrow { font-size: 10px; transition: transform 0.2s; display: inline-block; }
+.nav-showcase-toggle.open .arrow { transform: rotate(90deg); }
+.nav-submenu { display: none; }
+.nav-submenu.open { display: block; }
+.nav-submenu a { font-size: 12px; color: #555; padding: 8px 1.5rem 8px 2.5rem; display: block; text-decoration: none; transition: color 0.15s; }
+.nav-submenu a:hover { color: var(--white); }
+.nav-divider { height: 1px; background: #1a1a1a; margin: 0.5rem 0; }
+
+section { padding: 100px 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+.section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; color: var(--cyan); text-transform: uppercase; margin-bottom: 1.5rem; }
+h2 { font-family: 'Racing Sans One', cursive; font-weight: 400; letter-spacing: 0.01em; }
+hr { border: none; border-top: 1px solid var(--card-border); }
+
+/* HERO */
+#hero { min-height: 100vh; display: flex; align-items: center; padding-top: 56px; border-bottom: 1px solid var(--card-border); }
+.hero-inner { max-width: 900px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr 280px; gap: 4rem; align-items: center; }
+.hero-content {}
+.hero-photo { display: flex; justify-content: flex-end; align-items: flex-start; padding-top: 0; margin-top: -1.5rem; }
+.hero-photo img { width: 240px; height: 320px; object-fit: cover; object-position: center top; border-radius: 12px; border: 1px solid var(--card-border); filter: grayscale(20%); }
+@media (max-width: 700px) { .hero-inner { grid-template-columns: 1fr; } .hero-photo { display: none; } }
+.hero-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--white); text-transform: uppercase; border: 1px solid #333; padding: 5px 14px; border-radius: 100px; margin-bottom: 2rem; }
+.hero-tag-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); display: inline-block; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+h1 { font-family: 'Racing Sans One', cursive; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 400; line-height: 1.1; letter-spacing: 0.02em; margin-bottom: 1.5rem; }
+.accent-red { color: var(--red); }
+.hero-sub { font-size: 1.05rem; color: var(--gray-400); max-width: 560px; line-height: 1.7; margin-bottom: 3rem; }
+.hero-stats { display: flex; gap: 2rem; flex-wrap: nowrap; margin-bottom: 3rem; }
+.hero-stat .num { font-family: 'Racing Sans One', cursive; font-size: 1.9rem; color: var(--white); line-height: 1; white-space: nowrap; }
+.hero-stat .num .r { color: var(--red); }
+.hero-stat .label { font-size: 11px; color: var(--gray-400); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.1em; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary { background: var(--red); color: var(--white); font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: 6px; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-secondary { background: transparent; color: var(--white); font-size: 14px; font-weight: 500; padding: 12px 28px; border-radius: 6px; border: 1px solid #333; text-decoration: none; transition: border-color 0.2s; display: inline-block; }
+.btn-secondary:hover { border-color: #666; }
+
+/* BRAND STRIP */
+.brands-strip { border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); padding: 20px 0; background: #080808; }
+.brands-strip-inner { display: flex; align-items: center; gap: 2rem; padding: 0 2rem; flex-wrap: wrap; justify-content: center; }
+.brand-logo-item { opacity: 0.65; transition: opacity 0.2s; display: flex; align-items: center; border-radius: 8px; overflow: hidden; }
+.brand-logo-item:hover { opacity: 1; }
+.brand-logo-item img { height: 72px; width: 72px; object-fit: cover; display: block; }
+
+/* APPROACH */
+.approach-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; margin-top: 2.5rem; background: var(--card-border); }
+.approach-card { background: var(--surface); padding: 2rem 1.5rem; }
+.approach-num { font-family: 'Racing Sans One', cursive; font-size: 14px; color: var(--cyan); margin-bottom: 1rem; }
+.approach-card h3 { font-family: 'Racing Sans One', cursive; font-size: 1.15rem; font-weight: 400; margin-bottom: 0.75rem; }
+.approach-card p { font-size: 14px; color: var(--gray-400); line-height: 1.65; }
+
+/* CASE STUDY */
+.case-badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(254,44,85,0.1); color: var(--red); padding: 4px 10px; border-radius: 4px; margin-bottom: 1rem; border: 1px solid rgba(254,44,85,0.2); }
+.situation-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--card-border); border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; margin-bottom: 2.5rem; }
+.sit-cell { background: var(--surface); padding: 1.5rem; }
+.sit-num { font-family: 'Racing Sans One', cursive; font-size: 2rem; color: var(--red); }
+.sit-label { font-size: 12px; color: var(--gray-400); margin-top: 6px; line-height: 1.5; }
+.intervention-row { display: grid; grid-template-columns: 130px 1fr; gap: 1.5rem; margin-bottom: 1.75rem; align-items: start; }
+.int-label { font-size: 11px; font-weight: 600; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; padding-top: 3px; }
+.int-content h4 { font-family: 'Racing Sans One', cursive; font-size: 15px; font-weight: 400; margin-bottom: 0.4rem; }
+.int-content p { font-size: 14px; color: var(--gray-400); line-height: 1.65; }
+.dashboard-frame { background: var(--surface); border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; margin: 2rem 0; }
+.dashboard-frame img { width: 100%; display: block; }
+.metrics-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; background: var(--card-border); border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; margin: 2rem 0; }
+.metric-cell { background: var(--surface); padding: 1.25rem 1rem; text-align: center; }
+.m-label { font-size: 10px; color: var(--gray-400); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.07em; }
+.m-before { font-size: 13px; color: #555; }
+.m-arrow { font-size: 11px; color: #444; margin: 3px 0; }
+.m-after { font-family: 'Racing Sans One', cursive; font-size: 18px; color: var(--cyan); }
+.m-change { font-size: 11px; color: var(--cyan); margin-top: 4px; }
+
+/* GPM CHART */
+.gpm-chart-wrap { background: var(--surface); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.5rem; margin: 2rem 0; }
+.gpm-chart-title { font-size: 13px; color: var(--gray-400); margin-bottom: 1.25rem; }
+.gpm-chart-legend { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+.gpm-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-400); }
+.gpm-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* PEAK STAT */
+.peak-stat { background: rgba(254,44,85,0.06); border: 1px solid rgba(254,44,85,0.2); border-radius: 8px; padding: 1.5rem 2rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; margin: 2rem 0; }
+.p-num { font-family: 'Racing Sans One', cursive; font-size: 2.8rem; color: var(--red); line-height: 1; }
+.p-desc { font-size: 14px; color: var(--white); }
+.p-desc span { color: var(--gray-400); font-size: 13px; display: block; margin-top: 4px; }
+
+/* BRAND CARDS logo top */
+.brands-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.brand-card { background: var(--surface); border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; }
+.brand-logo-top { background: #000; display: flex; justify-content: center; align-items: center; height: 160px; border-bottom: 1px solid var(--card-border); overflow: hidden; gap: 1rem; }
+.brand-logo-top img { height: 160px; width: 160px; object-fit: cover; }
+.brand-card-body { padding: 1.25rem; }
+.brand-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.brand-card-top h3 { font-family: 'Racing Sans One', cursive; font-size: 1.05rem; font-weight: 400; }
+.brand-cat { font-size: 12px; color: var(--gray-400); margin-bottom: 1rem; }
+.brand-stats { display: flex; flex-direction: column; }
+.brand-stat-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #1a1a1a; padding: 6px 0; }
+.brand-stat-row:last-child { border-bottom: none; }
+.bsl { font-size: 12px; color: var(--gray-400); }
+.bsv { font-size: 13px; font-weight: 600; color: var(--white); text-align: right; max-width: 55%; }
+.bsv.red { color: var(--red); }
+.bsv.cyan { color: var(--cyan); }
+
+/* SCENES GRID */
+.scenes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 2.5rem; }
+.scene-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--card-border); position: relative; }
+.scene-card img { width: 100%; aspect-ratio: 9/16; object-fit: cover; object-position: center top; display: block; }
+.scene-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem 0.75rem 0.75rem; background: linear-gradient(transparent, rgba(0,0,0,0.85)); font-size: 12px; font-weight: 600; color: var(--white); }
+
+/* FRAMEWORKS */
+.fw-slide { display: none; }
+.fw-slide.active { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.fw-tag { font-size: 11px; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+.fw-slide-content h3 { font-family: 'Racing Sans One', cursive; font-size: 1.3rem; font-weight: 400; margin-bottom: 0.75rem; }
+.fw-slide-content p { font-size: 14px; color: var(--gray-400); line-height: 1.7; margin-bottom: 1rem; }
+.fw-points { list-style: none; }
+.fw-points li { font-size: 13px; color: var(--gray-400); padding: 7px 0 7px 1.2rem; border-bottom: 1px solid var(--card-border); position: relative; }
+.fw-points li::before { content: '/'; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+.fw-img-frame { background: var(--surface); border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.fw-img-frame img { width: 100%; display: block; }
+.fw-nav { display: flex; align-items: center; gap: 12px; margin-top: 1.5rem; }
+.fw-dot { width: 6px; height: 6px; border-radius: 50%; background: #333; cursor: pointer; transition: background 0.2s; border: none; padding: 0; }
+.fw-dot.active { background: var(--red); }
+.fw-btn { background: transparent; border: 1px solid #333; color: var(--white); font-size: 13px; padding: 6px 16px; border-radius: 5px; cursor: pointer; font-family: 'Inter', sans-serif; }
+.fw-btn:hover { border-color: #666; }
+
+/* BACKGROUND */
+.bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+.bg-block h4 { font-family: 'Racing Sans One', cursive; font-size: 14px; font-weight: 400; margin-bottom: 1rem; }
+.bg-block ul { list-style: none; }
+.bg-block ul li { font-size: 13px; color: var(--gray-400); padding: 8px 0; border-bottom: 1px solid var(--card-border); }
+.research-frame { background: var(--surface); border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; margin-top: 2rem; }
+.research-frame img { width: 100%; display: block; }
+
+/* CONTACT */
+#contact { border-top: 1px solid var(--card-border); text-align: center; padding: 80px 0; }
+#contact h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+#contact p { color: var(--gray-400); margin-bottom: 2rem; font-size: 15px; }
+.contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.contact-link { font-size: 14px; color: var(--white); text-decoration: none; border: 1px solid #333; padding: 10px 22px; border-radius: 6px; transition: border-color 0.2s, color 0.2s; }
+.contact-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+@media (max-width: 680px) {
+  .approach-grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: repeat(3,1fr); }
+  .brands-grid { grid-template-columns: 1fr; }
+  .scenes-grid { grid-template-columns: repeat(2,1fr); }
+  .fw-slide.active { grid-template-columns: 1fr; }
+  .bg-grid { grid-template-columns: 1fr; }
+  .intervention-row { grid-template-columns: 1fr; gap: 0.5rem; }
+  .situation-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 2.6rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Yoana Yan</span>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <ul>
+    <li>
+      <div class="nav-showcase-toggle" id="showcaseToggle">
+        Showcase <span class="arrow">›</span>
+      </div>
+      <div class="nav-submenu" id="showcaseSubmenu">
+        <a href="#work" onclick="closeNav()">Vevor</a>
+        <a href="#ettika" onclick="closeNav()">Ettika</a>
+        <a href="#brands" onclick="closeNav()">Other Brands</a>
+      </div>
+    </li>
+    <li><div class="nav-divider"></div></li>
+    <li><a href="#scenes" onclick="closeNav()">Visual</a></li>
+    <li><a href="#background" onclick="closeNav()">Background</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>TikTok LIVE Operations · Los Angeles</div>
+      <h1>I build livestream<br>systems that <span class="accent-red">convert.</span></h1>
+      <p class="hero-sub">
+        Yuehan (Yoana) Yan. Diagnose the funnel. Build the system. Prove it with data.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">$250K<span class="r">+</span></div><div class="label">Total GMV</div></div>
+        <div class="hero-stat"><div class="num">$1,150<span class="r">/hr</span></div><div class="label">Peak Efficiency</div></div>
+        <div class="hero-stat"><div class="num">400<span class="r">+</span></div><div class="label">Live Hours</div></div>
+        <div class="hero-stat"><div class="num">6</div><div class="label">Brands</div></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#work" class="btn-primary">View showcase</a>
+        <a href="#contact" class="btn-secondary">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/yoana_photo.jpg" alt="Yuehan (Yoana) Yan">
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STRIP -->
+<div class="brands-strip">
+  <div class="brands-strip-inner">
+    <div class="brand-logo-item"><img src="assets/logo2_vevor.png" alt="Vevor"></div>
+    <div class="brand-logo-item"><img src="assets/logo2_wavytalk.png" alt="Wavytalk"></div>
+    <div class="brand-logo-item"><img src="assets/logo2_ettika.png" alt="Ettika"></div>
+    <div class="brand-logo-item"><img src="assets/logo2_shokz.png" alt="Shokz"></div>
+    <div class="brand-logo-item"><img src="assets/logo2_casabrews.png" alt="Casabrews"></div>
+    <div class="brand-logo-item"><img src="assets/logo2_lesure.png" alt="Lesure"></div>
+  </div>
+</div>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="container">
+    <div class="section-label">Approach</div>
+    <h2 style="font-size:1.8rem; margin-bottom:0.5rem;">Three things, in order.</h2>
+    <p style="color:var(--gray-400); font-size:15px; margin-bottom:0;">Most ops specialists stop at execution.</p>
+    <div class="approach-grid">
+      <div class="approach-card"><div class="approach-num">01</div><h3>Diagnose</h3><p>Find the exact break in the funnel. Traffic quality? Script failure? Host execution? SKU sequencing? The problem has to be named before it can be fixed.</p></div>
+      <div class="approach-card"><div class="approach-num">02</div><h3>Build</h3><p>Create the system: conversion frameworks, auction SOPs, host training, dynamic product rotation, scene design. Repeatable, not one-off.</p></div>
+      <div class="approach-card"><div class="approach-num">03</div><h3>Prove</h3><p>Every change gets validated against session data. If it does not show up in the numbers, it does not become standard operating procedure.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- VEVOR CASE STUDY -->
+<section id="work">
+  <div class="container">
+    <div class="section-label">Showcase · Main account</div>
+    <div style="margin-bottom:2.5rem;">
+      <div class="case-badge">Vevor Tool · Tools · 188 sessions · Apr–Jun 2026</div>
+      <h2 style="font-size:2rem; margin-bottom:0.5rem;">The Numbers Move Because the Systems Work.</h2>
+      <p style="color:var(--gray-400); font-size:15px;">The Vevor account had structural problems across traffic, conversion, and operations. I diagnosed each layer and built fixes that compounded over time.</p>
+    </div>
+
+    <!-- TIER 1: Full-period efficiency -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Tier 1 · Full-period average (daily sessions)</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--card-border); border:1px solid var(--card-border); border-radius:8px; overflow:hidden; margin-bottom:2.5rem;">
+      <div style="background:var(--surface); padding:1.25rem 1rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px;">Show GPM</div>
+        <div style="font-size:13px; color:#555;">4.96</div>
+        <div style="font-size:11px; color:#444; margin:3px 0;">↓</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:18px; color:var(--cyan);">8.19</div>
+        <div style="font-size:11px; color:var(--cyan); margin-top:4px;">+65%</div>
+      </div>
+      <div style="background:var(--surface); padding:1.25rem 1rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px;">Tap Through Rate</div>
+        <div style="font-size:13px; color:#555;">4.87%</div>
+        <div style="font-size:11px; color:#444; margin:3px 0;">↓</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:18px; color:var(--cyan);">6.88%</div>
+        <div style="font-size:11px; color:var(--cyan); margin-top:4px;">+41%</div>
+      </div>
+      <div style="background:var(--surface); padding:1.25rem 1rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px;">CTOR (avg)</div>
+        <div style="font-size:13px; color:#555;">1.07%</div>
+        <div style="font-size:11px; color:#444; margin:3px 0;">↓</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:18px; color:var(--cyan);">1.63%</div>
+        <div style="font-size:11px; color:var(--cyan); margin-top:4px;">+52%</div>
+      </div>
+      <div style="background:var(--surface); padding:1.25rem 1rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px;">ROI</div>
+        <div style="font-size:13px; color:#555; margin-bottom:8px;">&nbsp;</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:28px; color:var(--red); line-height:1;">33.7x</div>
+        <div style="font-size:11px; color:var(--gray-400); margin-top:4px;">based on livestream</div>
+      </div>
+    </div>
+
+    <!-- TIER 2: Weekly peak -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Tier 2 · Weekly strategy burst</p>
+    <div style="background:rgba(37,244,238,0.06); border:1px solid rgba(37,244,238,0.2); border-radius:8px; padding:1.25rem 1.5rem; margin-bottom:2.5rem; display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:2.2rem; color:var(--cyan); line-height:1;">$741/hr</div>
+        <div style="font-size:12px; color:var(--gray-400); margin-top:4px;">Weekly peak efficiency</div>
+      </div>
+      <div style="color:var(--gray-400); font-size:1.5rem;">vs</div>
+      <div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:2.2rem; color:#555; line-height:1;">$370/hr</div>
+        <div style="font-size:12px; color:var(--gray-400); margin-top:4px;">Final week before handoff</div>
+      </div>
+      <div style="margin-left:auto;">
+        <div style="font-family:'Racing Sans One',cursive; font-size:1.8rem; color:var(--cyan);">+100%</div>
+        <div style="font-size:12px; color:var(--gray-400);">Handoff (Apr 6, wk 16)</div>
+      </div>
+    </div>
+
+    <!-- TIER 3: Session peaks -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Tier 3 · Session records</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2.5rem;">
+      <div style="background:rgba(254,44,85,0.06); border:1px solid rgba(254,44,85,0.2); border-radius:8px; padding:1.5rem;">
+        <div style="font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.5rem;">Peak efficiency · Apr 25 (non-promo)</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:2.6rem; color:var(--red); line-height:1;">$1,151/hr</div>
+        <div style="font-size:13px; color:var(--gray-400); margin-top:.5rem;">Show GPM 12.01 · 5hr 5min session</div>
+      </div>
+      <div style="background:rgba(254,44,85,0.06); border:1px solid rgba(254,44,85,0.2); border-radius:8px; padding:1.5rem;">
+        <div style="font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.5rem;">Peak single-session GMV · Jun 18</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:2.6rem; color:var(--red); line-height:1;">$12,868</div>
+        <div style="font-size:13px; color:var(--gray-400); margin-top:.5rem;">Account year-high · first session to break $10K</div>
+      </div>
+    </div>
+
+    <!-- PEAK SESSION DASHBOARDS -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin:0 0 1rem;">Session evidence</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2.5rem;">
+      <div>
+        <div style="font-size:11px; color:var(--gray-400); margin-bottom:6px;">Apr 25 · Peak efficiency $1,151/hr</div>
+        <div class="dashboard-frame" style="margin:0;">
+          <img src="assets/vevor_dashboard_apr25.png" alt="Vevor LIVE dashboard Apr 25 showing $5,884 GMV at $1,151/hr">
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:var(--gray-400); margin-bottom:6px;">Jun 18 · Peak session GMV $12,868</div>
+        <div class="dashboard-frame" style="margin:0;">
+          <img src="assets/vevor_dashboard_jun18.png" alt="Vevor LIVE dashboard Jun 18 showing $12,868 GMV">
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT I CHANGED -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin:2.5rem 0 1.5rem;">What I changed</p>
+    <div style="margin-bottom:2.5rem;">
+      <div class="intervention-row">
+        <div class="int-label">Traffic layer</div>
+        <div class="int-content">
+          <h4>Pre-stream video strategy + scene redesign + price perception overlays</h4>
+          <p>Developed a short-video warm-up system targeting high-discount SKUs: produced two creative formats (outdoor shoot vs. studio) and A/B tested across sessions to identify which drove higher qualified traffic into the live room. Videos were used as paid ad placements for precision traffic acquisition. Tracked Video Traffic to LIVE and Video Profile Taps as GMV attribution signals to optimize content-to-commerce conversion. Peak single video: 478K views, 1,700+ likes. Updated discount sticker design so new viewers build price awareness within the first 30 seconds. Built a post-session SKU reranking system based on actual sales data. Average entry rate improved from 6.1% to 6.7%.</p>
+        </div>
+      </div>
+      <div class="intervention-row">
+        <div class="int-label">Conversion layer</div>
+        <div class="int-content">
+          <h4>Per-SKU 3-step script framework</h4>
+          <p>Built individual scripts for each core SKU using a scene visualization, price anchor, urgency trigger close sequence. Validated head-to-head: same SKU, same price, optimized script produced 10 orders vs. 1. Key product (Digital Torque Wrench) saw 88.89% monthly order volume increase.</p>
+        </div>
+      </div>
+      <div class="intervention-row">
+        <div class="int-label">Operations layer</div>
+        <div class="int-content">
+          <h4>Auction SOP + host training + live switching protocols</h4>
+          <p>Created bilingual Auction Execution SOP. Trained replacement host using a rebuilt conversion framework. New host debuted at $800–$1,000/hr efficiency, matching the original host's output. No audience trust drop during the transition. Built moderator urgency scripts and real-time product-switching protocols. Coordinated directly with client and TikTok AM on event scheduling and discount negotiation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GPM CHART -->
+
+    <!-- FRAMEWORKS CAROUSEL -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin:2rem 0 1rem;">Operations frameworks</p>
+    <div id="fw-0" class="fw-slide active">
+      <div class="fw-slide-content">
+        <span class="fw-tag">Framework 01</span>
+        <h3>Low-Intent Conversion System</h3>
+        <p>Built after observing that most TikTok LIVE viewers have no declared purchase intent. Existing approaches (direct asks, price-first scripting) were not working for this audience type.</p>
+        <ul class="fw-points">
+          <li>3-tier audience segmentation: high, mid, low intent</li>
+          <li>6-step path: filter, create need, add-to-cart, break hesitation, close, cold-room recovery</li>
+          <li>4-persona script library mapped to viewer type</li>
+          <li>Validated across Vevor and Wavytalk sessions</li>
+        </ul>
+      </div>
+      <div class="fw-img-frame"><img src="assets/framework_conversion.png" alt="Low-intent conversion framework"></div>
+    </div>
+    <div id="fw-1" class="fw-slide">
+      <div class="fw-slide-content">
+        <span class="fw-tag">Framework 02</span>
+        <h3>Auction Execution SOP</h3>
+        <p>TikTok auction format requires tight coordination across host, moderator, and ops. Without a standard protocol, execution degrades under pressure. This SOP standardizes every decision point.</p>
+        <ul class="fw-points">
+          <li>Timing triggers: 15-min no-sale rule, 30-min cadence, 30-second voting windows</li>
+          <li>Product selection rules: reveal timing, category hinting, pin threshold</li>
+          <li>Role-specific scripts: host, moderator, ops each has defined actions</li>
+          <li>Live switching protocols for underperforming rounds</li>
+        </ul>
+      </div>
+      <div class="fw-img-frame"><img src="assets/framework_auction_full.png" alt="Auction execution plan"></div>
+    </div>
+    <div id="fw-2" class="fw-slide">
+      <div class="fw-slide-content">
+        <span class="fw-tag">Framework 03</span>
+        <h3>Auction SOP · Product Selection Layer</h3>
+        <p>The product selection component of the auction system, including full SKU database with starting prices and minimum close prices. Updated after every session based on performance data.</p>
+        <ul class="fw-points">
+          <li>22+ SKUs with bilingual product names and pricing rationale</li>
+          <li>Starting price and minimum close price per item</li>
+          <li>Category mix logic: hero products, entry items, gifting SKUs</li>
+          <li>Post-session reranking protocol built into standard workflow</li>
+        </ul>
+      </div>
+      <div class="fw-img-frame"><img src="assets/framework_auction_sop.png" alt="Auction product selection SOP"></div>
+    </div>
+    <div id="fw-3" class="fw-slide">
+      <div class="fw-slide-content">
+        <span class="fw-tag">Framework 04</span>
+        <h3>Live Script Library · Vevor</h3>
+        <p>Per-SKU scripts for 10+ products, each with two versions (comparison angle / demo angle) tested across sessions. The torque wrench script alone drove an 88.89% monthly order volume increase.</p>
+        <ul class="fw-points">
+          <li>Scene visualization, price anchor, urgency trigger structure</li>
+          <li>Competitor price reference built into opening hook</li>
+          <li>Version A vs. Version B A/B tested session by session</li>
+          <li>Covers socket sets, tool kits, power tools, accessories</li>
+        </ul>
+      </div>
+      <div class="fw-img-frame"><img src="assets/framework_script.png" alt="Vevor live script library"></div>
+    </div>
+
+    <div class="fw-nav" style="margin-bottom:2rem;">
+      <button class="fw-btn" onclick="fwPrev()">Prev</button>
+      <button class="fw-dot active" id="fd-0" onclick="fwGo(0)"></button>
+      <button class="fw-dot" id="fd-1" onclick="fwGo(1)"></button>
+      <button class="fw-dot" id="fd-2" onclick="fwGo(2)"></button>
+      <button class="fw-dot" id="fd-3" onclick="fwGo(3)"></button>
+      <button class="fw-btn" onclick="fwNext()">Next</button>
+    </div>
+
+    <div class="gpm-chart-wrap">
+      <div class="gpm-chart-title">Weekly GPM trend · 18 weeks · Feb 16 to Jun 15</div>
+      <div class="gpm-chart-legend" style="margin-bottom:0.75rem;">
+        <div class="gpm-legend-item"><div class="gpm-legend-dot" style="background:var(--cyan)"></div>Show GPM (GMV/1K shows)</div>
+        <div class="gpm-legend-item" style="gap:6px;">
+          <svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="#FE2C55" stroke-width="2" stroke-dasharray="5,3"/></svg>
+          Watch GPM (GMV/1K views)
+        </div>
+        <div class="gpm-legend-item"><div style="width:2px;height:12px;background:rgba(255,200,0,0.7);border-radius:1px;display:inline-block;"></div>Handoff</div>
+      </div>
+      <div style="position:relative;">
+<svg viewBox="0 0 860 300" width="100%" style="display:block;overflow:visible;" xmlns="http://www.w3.org/2000/svg" id="gpmSvg">
+  <style>.tip-trigger{cursor:crosshair}</style>
+  <!-- grid -->
+  <line x1="48" y1="215.2" x2="804" y2="215.2" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><text x="43" y="218.2" text-anchor="end" fill="#25F4EE" font-size="10">4</text><line x1="48" y1="186.4" x2="804" y2="186.4" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><text x="43" y="189.4" text-anchor="end" fill="#25F4EE" font-size="10">5</text><line x1="48" y1="157.6" x2="804" y2="157.6" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><text x="43" y="160.6" text-anchor="end" fill="#25F4EE" font-size="10">6</text><line x1="48" y1="128.8" x2="804" y2="128.8" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><text x="43" y="131.8" text-anchor="end" fill="#25F4EE" font-size="10">7</text><line x1="48" y1="100.0" x2="804" y2="100.0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><text x="43" y="103.0" text-anchor="end" fill="#25F4EE" font-size="10">8</text><line x1="48" y1="71.2" x2="804" y2="71.2" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><text x="43" y="74.2" text-anchor="end" fill="#25F4EE" font-size="10">9</text><line x1="48" y1="42.4" x2="804" y2="42.4" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><text x="43" y="45.4" text-anchor="end" fill="#25F4EE" font-size="10">10</text>
+  <text x="810" y="218.8" text-anchor="start" fill="#FE2C55" font-size="10">70</text><text x="810" y="181.3" text-anchor="start" fill="#FE2C55" font-size="10">90</text><text x="810" y="143.7" text-anchor="start" fill="#FE2C55" font-size="10">110</text><text x="810" y="106.1" text-anchor="start" fill="#FE2C55" font-size="10">130</text><text x="810" y="68.6" text-anchor="start" fill="#FE2C55" font-size="10">150</text>
+  <!-- x labels -->
+  <text transform="translate(48.0,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Feb 16</text><text transform="translate(92.5,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Feb 23</text><text transform="translate(136.9,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Mar 2</text><text transform="translate(181.4,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Mar 9</text><text transform="translate(225.9,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Mar 16</text><text transform="translate(270.4,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Mar 23</text><text transform="translate(314.8,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Mar 30</text><text transform="translate(359.3,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Apr 6</text><text transform="translate(403.8,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Apr 13</text><text transform="translate(448.2,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Apr 20</text><text transform="translate(492.7,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Apr 27</text><text transform="translate(537.2,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">May 4</text><text transform="translate(581.6,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">May 11</text><text transform="translate(626.1,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">May 18</text><text transform="translate(670.6,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">May 25</text><text transform="translate(715.1,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Jun 1</text><text transform="translate(759.5,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Jun 8</text><text transform="translate(804.0,254) rotate(40)" text-anchor="start" fill="#666" font-size="9">Jun 15</text>
+  <!-- axis labels -->
+  <text transform="translate(12,136) rotate(-90)" text-anchor="middle" fill="#25F4EE" font-size="10">Show GPM</text>
+  <text transform="translate(852,136) rotate(90)" text-anchor="middle" fill="#FE2C55" font-size="10">Watch GPM</text>
+  <!-- handoff line -->
+  <line x1="359.3" y1="28" x2="359.3" y2="244" stroke="rgba(255,200,0,0.7)" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="359.3" y="22" text-anchor="middle" fill="rgba(255,200,0,0.9)" font-size="10" font-weight="bold">Handoff</text>
+  <!-- watch GPM line (dashed) -->
+  <path d="M48.0,193.9 C70.2,193.9 70.2,199.1 92.5,199.1 C114.7,199.1 114.7,187.7 136.9,187.7 C159.2,187.7 159.2,220.2 181.4,220.2 C203.6,220.2 203.6,195.4 225.9,195.4 C248.1,195.4 248.1,197.0 270.4,197.0 C292.6,197.0 292.6,223.5 314.8,223.5 C337.1,223.5 337.1,201.9 359.3,201.9 C381.5,201.9 381.5,123.2 403.8,123.2 C426.0,123.2 426.0,56.4 448.2,56.4 C470.5,56.4 470.5,149.9 492.7,149.9 C514.9,149.9 514.9,130.3 537.2,130.3 C559.4,130.3 559.4,163.9 581.6,163.9 C603.9,163.9 603.9,162.3 626.1,162.3 C648.4,162.3 648.4,87.1 670.6,87.1 C692.8,87.1 692.8,63.0 715.1,63.0 C737.3,63.0 737.3,118.3 759.5,118.3 C781.8,118.3 781.8,210.4 804.0,53.8" fill="none" stroke="#FE2C55" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="48.0" cy="193.9" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="92.5" cy="199.1" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="136.9" cy="187.7" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="181.4" cy="220.2" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="225.9" cy="195.4" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="270.4" cy="197.0" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="314.8" cy="223.5" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="359.3" cy="201.9" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="403.8" cy="123.2" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="448.2" cy="56.4" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="492.7" cy="149.9" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="537.2" cy="130.3" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="581.6" cy="163.9" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="626.1" cy="162.3" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="670.6" cy="87.1" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="715.1" cy="63.0" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="759.5" cy="118.3" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/><circle cx="804.0" cy="53.8" r="3.5" fill="#FE2C55" stroke="#111" stroke-width="1.2"/>
+  <!-- show GPM line -->
+  <path d="M48.0,222.4 C70.2,222.4 70.2,224.1 92.5,224.1 C114.7,224.1 114.7,216.1 136.9,216.1 C159.2,216.1 159.2,220.7 181.4,220.7 C203.6,220.7 203.6,189.9 225.9,189.9 C248.1,189.9 248.1,180.4 270.4,180.4 C292.6,180.4 292.6,211.7 314.8,211.7 C337.1,211.7 337.1,178.6 359.3,178.6 C381.5,178.6 381.5,156.4 403.8,156.4 C426.0,156.4 426.0,60.5 448.2,60.5 C470.5,60.5 470.5,151.8 492.7,151.8 C514.9,151.8 514.9,101.4 537.2,101.4 C559.4,101.4 559.4,137.2 581.6,137.2 C603.9,137.2 603.9,151.3 626.1,151.3 C648.4,151.3 648.4,62.3 670.6,62.3 C692.8,62.3 692.8,80.1 715.1,80.1 C737.3,80.1 737.3,139.7 759.5,139.7 C781.8,139.7 781.8,225.9 804.0,102.2" fill="none" stroke="#25F4EE" stroke-width="2"/>
+  <circle cx="48.0" cy="222.4" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="92.5" cy="224.1" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="136.9" cy="216.1" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="181.4" cy="220.7" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="225.9" cy="189.9" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="270.4" cy="180.4" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="314.8" cy="211.7" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="359.3" cy="178.6" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="403.8" cy="156.4" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="448.2" cy="60.5" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="492.7" cy="151.8" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="537.2" cy="101.4" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="581.6" cy="137.2" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="626.1" cy="151.3" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="670.6" cy="62.3" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="715.1" cy="80.1" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="759.5" cy="139.7" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/><circle cx="804.0" cy="102.2" r="3.5" fill="#25F4EE" stroke="#111" stroke-width="1.2"/>
+  <!-- hover zones -->
+  <g class="tip-group" transform="translate(0,0)">
+  <rect x="26.0" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="0" data-week="Feb 16" data-s="3.75" data-w="81.69"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="70.5" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="1" data-week="Feb 23" data-s="3.69" data-w="78.90"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="114.9" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="2" data-week="Mar 2" data-s="3.97" data-w="85.00"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="159.4" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="3" data-week="Mar 9" data-s="3.81" data-w="67.67"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="203.9" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="4" data-week="Mar 16" data-s="4.88" data-w="80.85"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="248.4" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="5" data-week="Mar 23" data-s="5.21" data-w="80.00"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="292.8" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="6" data-week="Mar 30" data-s="4.12" data-w="65.89"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="337.3" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="7" data-week="Apr 6" data-s="5.27" data-w="77.43"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="381.8" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="8" data-week="Apr 13" data-s="6.04" data-w="119.32"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="426.2" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="9" data-week="Apr 20" data-s="9.37" data-w="154.86"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="470.7" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="10" data-week="Apr 27" data-s="6.2" data-w="105.10"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="515.2" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="11" data-week="May 4" data-s="7.95" data-w="115.53"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="559.6" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="12" data-week="May 11" data-s="6.71" data-w="97.64"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="604.1" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="13" data-week="May 18" data-s="6.22" data-w="98.48"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="648.6" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="14" data-week="May 25" data-s="9.31" data-w="138.56"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="693.1" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="15" data-week="Jun 1" data-s="8.69" data-w="151.38"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="737.5" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="16" data-week="Jun 8" data-s="6.62" data-w="121.91"/>
+</g><g class="tip-group" transform="translate(0,0)">
+  <rect x="782.0" y="28" width="44" height="216" fill="transparent" class="tip-trigger" data-i="17" data-week="Jun 15" data-s="8.58" data-w="169.62"/>
+</g>
+</svg>
+<!-- tooltip -->
+<div id="gpmTip" style="position:absolute;background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:8px 12px;font-size:12px;color:#fff;pointer-events:none;display:none;white-space:nowrap;font-family:Inter,sans-serif;z-index:20;"></div>
+</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:1rem;">
+        <div style="background:var(--black); border:1px solid var(--card-border); border-radius:6px; padding:10px 14px;">
+          <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px;">Show GPM</div>
+          <div style="font-size:13px; color:var(--gray-400);">Before (wk 9–15): avg <strong style="color:var(--white);">4.20</strong></div>
+          <div style="font-size:13px; color:var(--gray-400);">After (wk 16–26): avg <strong style="color:var(--cyan);">7.36</strong> <span style="font-size:11px; color:var(--cyan);">+75%</span></div>
+        </div>
+        <div style="background:var(--black); border:1px solid var(--card-border); border-radius:6px; padding:10px 14px;">
+          <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px;">Watch GPM</div>
+          <div style="font-size:13px; color:var(--gray-400);">Before (wk 9–15): avg <strong style="color:var(--white);">77.1</strong></div>
+          <div style="font-size:13px; color:var(--gray-400);">After (wk 16–26): avg <strong style="color:var(--red);">122.7</strong> <span style="font-size:11px; color:var(--red);">+59%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENT COMMENDATION -->
+    <div style="margin-top:2rem; background:var(--surface); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1.25rem 1.5rem;">
+      <div style="font-size:11px; color:var(--cyan); text-transform:uppercase; letter-spacing:.1em; font-weight:600; margin-bottom:.5rem;">Client recognition</div>
+      <p style="font-size:14px; color:var(--gray-400); line-height:1.7; margin:0;">Received written commendation from the Vevor client for operations contribution over the management period. Client acknowledged the sustained effort and improvement across sessions.</p>
+    </div>
+
+
+
+  </div>
+</section>
+
+<hr>
+<section id="ettika">
+  <div class="container">
+    <div class="section-label">Showcase · Second account</div>
+    <div style="margin-bottom:2rem;">
+      <div class="case-badge">Ettika Jewelry · TikTok Live Commerce · May–Jun 2026</div>
+      <h2 style="font-size:2rem; margin-bottom:0.5rem;">Cold start. 24 sessions. $22,143 GMV.</h2>
+      <p style="color:var(--gray-400); font-size:15px;">Built from zero — scene, hosts, product framework, and scheduling strategy. Fully independent operation.</p>
+    </div>
+
+    <!-- OVERVIEW STATS -->
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--card-border); border:1px solid var(--card-border); border-radius:8px; overflow:hidden; margin-bottom:2.5rem;">
+      <div style="background:var(--surface); padding:1.1rem 0.75rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px;">Sessions</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:1.6rem; color:var(--white);">24</div>
+      </div>
+      <div style="background:var(--surface); padding:1.1rem 0.75rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px;">Live Hours</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:1.6rem; color:var(--white);">55.1</div>
+      </div>
+      <div style="background:var(--surface); padding:1.1rem 0.75rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px;">Total GMV</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:1.6rem; color:var(--cyan);">$22,143</div>
+      </div>
+      <div style="background:var(--surface); padding:1.1rem 0.75rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px;">Avg GMV/hr</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:1.6rem; color:var(--cyan);">$402</div>
+      </div>
+      <div style="background:var(--surface); padding:1.1rem 0.75rem; text-align:center;">
+        <div style="font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px;">Avg AOV</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:1.6rem; color:var(--white);">$49</div>
+      </div>
+    </div>
+
+    <!-- COLD START RAMP -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Launch ramp</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2.5rem;">
+      <div style="background:rgba(37,244,238,0.06); border:1px solid rgba(37,244,238,0.2); border-radius:8px; padding:1.25rem 1.5rem;">
+        <div style="font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.5rem;">Day 1 · First session ever</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:2.2rem; color:var(--cyan); line-height:1;">$743/hr</div>
+        <div style="font-size:13px; color:var(--gray-400); margin-top:.4rem;">Show GPM 39.16 · Watch GPM 576.49</div>
+      </div>
+      <div style="background:rgba(37,244,238,0.06); border:1px solid rgba(37,244,238,0.2); border-radius:8px; padding:1.25rem 1.5rem;">
+        <div style="font-size:11px; color:var(--gray-400); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.5rem;">Day 3 · Third session</div>
+        <div style="font-family:'Racing Sans One',cursive; font-size:2.2rem; color:var(--cyan); line-height:1;">$876/hr</div>
+        <div style="font-size:13px; color:var(--gray-400); margin-top:.4rem;">Show GPM 55.99 · Watch GPM 715.01</div>
+      </div>
+    </div>
+
+    <!-- THREE PILLARS -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1.5rem;">Three pillars of the operation</p>
+
+    <!-- HOSTS -->
+    <div class="intervention-row" style="margin-bottom:2rem;">
+      <div class="int-label" style="color:var(--red);">People</div>
+      <div class="int-content">
+        <h4>Host training system · 5 hosts onboarded</h4>
+        <p>Built a full brand training curriculum from scratch: competitive analysis of Ettika vs. TikTok jewelry competitors, differentiation talking points (18K gold plating, hand-set stones, LA-designed), per-SKU script frameworks with scene visualization, pain point mapping, and urgency triggers. Representative outcome: Cailey joined as co-host and grew into an independent lead host.</p>
+      </div>
+    </div>
+
+    <!-- HANDBOOK IMAGE ONLY -->
+    <div style="margin-bottom:2rem;">
+      <div class="dashboard-frame" style="margin:0;">
+        <img src="assets/ettika_handbook.png" alt="Ettika host training handbook showing brand advantage scripts">
+      </div>
+    </div>
+
+    <!-- SCENE -->
+    <div class="intervention-row" style="margin-bottom:1.5rem;">
+      <div class="int-label" style="color:var(--red);">Scene</div>
+      <div class="int-content">
+        <h4>Scene design and visual identity</h4>
+        <p>Designed the full livestream scene setup: warm-toned velvet surface, gold jewelry display stands, branded Ettika packaging visible on-table, and product arrangement prioritizing high-margin SKUs at eye level. Scene aesthetic matched the brand's LA luxury positioning.</p>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-bottom:2rem;">
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/ettika_live1.png" style="width:100%; aspect-ratio:9/16; object-fit:cover; object-position:center top; display:block;" alt="Ettika livestream scene">
+      </div>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/ettika_live2.png" style="width:100%; aspect-ratio:9/16; object-fit:cover; object-position:center top; display:block;" alt="Ettika jewelry display">
+      </div>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/ettika_live3.png" style="width:100%; aspect-ratio:9/16; object-fit:cover; object-position:center top; display:block;" alt="Ettika host with jewelry">
+      </div>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/ettika_live4.png" style="width:100%; aspect-ratio:9/16; object-fit:cover; object-position:center top; display:block;" alt="Ettika host Cailey">
+      </div>
+    </div>
+
+    <!-- SCHEDULING -->
+    <div class="intervention-row" style="margin-bottom:1.5rem;">
+      <div class="int-label" style="color:var(--red);">Scheduling</div>
+      <div class="int-content">
+        <h4>Data-driven scheduling optimization</h4>
+        <p>Analyzed session-level GMV data across all 24 streams and identified a significant Saturday performance pattern. Reallocated resources to concentrate stronger hosts and longer sessions on Saturdays.</p>
+      </div>
+    </div>
+
+    <!-- SATURDAY VS NON-SATURDAY BAR CHART (SVG) -->
+    <div class="gpm-chart-wrap" style="margin-bottom:2rem;">
+      <div class="gpm-chart-title">Saturday vs. non-Saturday performance · all 24 sessions</div>
+      <svg viewBox="0 0 600 200" width="100%" style="display:block; overflow:visible;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Avg session GMV bars -->
+        <text x="20" y="18" fill="#888" font-size="10" font-family="Inter,sans-serif">Avg session GMV</text>
+        <!-- Non-Saturday bar: $722 / max $1685 = 42.8% -->
+        <rect x="20" y="28" width="171" height="28" fill="var(--card-border)" rx="3"/>
+        <rect x="20" y="28" width="171" height="28" fill="#444" rx="3"/>
+        <text x="197" y="47" fill="#888" font-size="11" font-family="Inter,sans-serif">$722 · Non-Saturday</text>
+        <!-- Saturday bar: $1685 -->
+        <rect x="20" y="64" width="400" height="28" fill="rgba(254,44,85,0.15)" rx="3"/>
+        <rect x="20" y="64" width="400" height="28" fill="var(--red)" rx="3" opacity="0.85"/>
+        <text x="426" y="83" fill="var(--red)" font-size="11" font-family="Inter,sans-serif" font-weight="600">$1,685 · Saturday</text>
+        <text x="430" y="96" fill="var(--red)" font-size="10" font-family="Inter,sans-serif">+133%</text>
+
+        <!-- Avg GMV/hr bars -->
+        <text x="20" y="126" fill="#888" font-size="10" font-family="Inter,sans-serif">Avg GMV/hr</text>
+        <!-- Non-Saturday: $354 / max $584 = 60.6% -->
+        <rect x="20" y="136" width="243" height="28" fill="#444" rx="3"/>
+        <text x="269" y="155" fill="#888" font-size="11" font-family="Inter,sans-serif">$354 · Non-Saturday</text>
+        <!-- Saturday: $584 -->
+        <rect x="20" y="172" width="400" height="28" fill="var(--cyan)" rx="3" opacity="0.75"/>
+        <text x="426" y="191" fill="var(--cyan)" font-size="11" font-family="Inter,sans-serif" font-weight="600">$584 · Saturday</text>
+        <text x="430" y="204" fill="var(--cyan)" font-size="10" font-family="Inter,sans-serif">+65%</text>
+      </svg>
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="intervention-row">
+      <div class="int-label" style="color:var(--red);">Product</div>
+      <div class="int-content">
+        <h4>Real-time SKU rotation based on conversion data</h4>
+        <p>Monitored in-session conversion signals and dynamically resequenced product order mid-stream. High-converting SKUs were front-loaded in subsequent sessions and given prominent placement in the physical scene display. Low-performers were rotated out or repositioned as supporting products.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr>
+
+<!-- OTHER BRANDS logo cards -->
+<section id="brands">
+  <div class="container">
+    <div class="section-label">Showcase · Other brands</div>
+    <h2 style="font-size:1.8rem; margin-bottom:0.5rem;">4 more categories. Same playbook.</h2>
+    <p style="color:var(--gray-400); font-size:15px;">Every account had a different problem. The diagnostic approach was the same.</p>
+    <div class="brands-grid" style="grid-template-columns:repeat(2,1fr);">
+
+      <div class="brand-card">
+        <div class="brand-logo-top"><img src="assets/logo2_shokz.png" alt="Shokz"></div>
+        <div class="brand-card-body">
+          <div class="brand-card-top"><h3>Shokz</h3></div>
+          <div class="brand-cat">Audio · Deputy manager</div>
+          <div class="brand-stats">
+            <div class="brand-stat-row"><span class="bsl">Session GMV</span><span class="bsv red">$1,691.63</span></div>
+            <div class="brand-stat-row"><span class="bsl">Efficiency</span><span class="bsv">$619/hr</span></div>
+            <div class="brand-stat-row"><span class="bsl">Show GPM</span><span class="bsv">36.84</span></div>
+            <div class="brand-stat-row"><span class="bsl">Outcome</span><span class="bsv red">Account all-time high GMV</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-logo-top"><img src="assets/logo2_casabrews.png" alt="Casabrews"></div>
+        <div class="brand-card-body">
+          <div class="brand-card-top"><h3>Casabrews</h3></div>
+          <div class="brand-cat">Coffee · Amazon LIVE · Full 0 to 1 setup</div>
+          <div class="brand-stats">
+            <div class="brand-stat-row"><span class="bsl">Greenscreen + overlay design</span><span class="bsv">Scene built from scratch</span></div>
+            <div class="brand-stat-row"><span class="bsl">Host training</span><span class="bsv">6 hosts onboarded</span></div>
+            <div class="brand-stat-row"><span class="bsl">Script writing</span><span class="bsv">Per-SKU scripts + brand narrative</span></div>
+            <div class="brand-stat-row"><span class="bsl">Brand liaison</span><span class="bsv">Direct client coordination</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-logo-top"><img src="assets/logo2_wavytalk.png" alt="Wavytalk"></div>
+        <div class="brand-card-body">
+          <div class="brand-card-top"><h3>Wavytalk</h3></div>
+          <div class="brand-cat">Beauty · Early-stage operations</div>
+          <div class="brand-stats">
+            <div class="brand-stat-row"><span class="bsl">Week 3 optimization · Weekly GMV</span><span class="bsv cyan">+14.7%</span></div>
+            <div class="brand-stat-row"><span class="bsl">Week 3 optimization · Hourly efficiency</span><span class="bsv cyan">+8%</span></div>
+            <div class="brand-stat-row"><span class="bsl">New host debut</span><span class="bsv">$420+/hr</span></div>
+            <div class="brand-stat-row"><span class="bsl">Total managed GMV</span><span class="bsv">$26,000+</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-logo-top"><img src="assets/logo2_lesure.png" alt="Lesure Pet"></div>
+        <div class="brand-card-body">
+          <div class="brand-card-top"><h3>Lesure Pet</h3></div>
+          <div class="brand-cat">Pet products · Supporting role</div>
+          <div class="brand-stats">
+            <div class="brand-stat-row"><span class="bsl">Visual optimization</span><span class="bsv">Overlay design, scene layout</span></div>
+            <div class="brand-stat-row"><span class="bsl">Brand comms</span><span class="bsv">Client coordination</span></div>
+            <div class="brand-stat-row"><span class="bsl">Host support</span><span class="bsv">Script coaching, real-time ops</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- VISUAL PRODUCTION -->
+<section id="scenes" style="scroll-margin-top:56px;">
+  <div class="container">
+    <div class="section-label">Visual Production</div>
+    <h2 style="font-size:1.8rem; margin-bottom:0.5rem;">Overlay systems. Scene design. Every asset made in-house.</h2>
+    <p style="color:var(--gray-400); font-size:15px;">Every sticker, frame, and GIF was designed and iterated based on live session performance.</p>
+
+    <!-- VEVOR -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin:2rem 0 1rem;">Vevor Tool · overlay system</p>
+
+    <!-- live scene + top/bottom frames -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:1.5rem; align-items:start;">
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/vevor_live_fathers.png" style="width:100%; display:block;" alt="Vevor Father's Day livestream with overlays">
+      </div>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border); background:#f5f0e8;">
+        <img src="assets/sticker_april_top.png" style="width:100%; display:block;" alt="Vevor April Stock Up top frame">
+      </div>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border); background:#f5ede8;">
+        <img src="assets/sticker_dfyd.png" style="width:100%; display:block;" alt="Vevor DFYD top frame">
+      </div>
+    </div>
+
+    <!-- small stickers grid — unified 4-col, black bg, scale(1.2) overflow:visible -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-bottom:1.5rem; align-items:center;">
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_follow.png" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="Follow Us 5% off">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_10off.png" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="10% off Live">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_ucomment.png" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="U Comment We Find It">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_auction_30min.png" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="Auction Every 30 Min">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_auction_next.png" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="Next $1 Auction">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_15off.gif" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="15% off 15 Min Only">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_rolling_chest.png" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="Rolling Tool Chest price sticker">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:0.75rem; border:1px solid var(--card-border); aspect-ratio:1; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_auction_list.png" style="width:80%; height:80%; object-fit:contain; display:block; transform:scale(1.2);" alt="Auction product list sticker">
+      </div>
+    </div>
+
+    <!-- GIF stickers — two large black-bg cells -->
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; margin-bottom:1.5rem; align-items:center;">
+      <div style="background:#0d0d0d; border-radius:8px; padding:1rem; border:1px solid var(--card-border); aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_rotate.gif" style="width:85%; height:85%; object-fit:contain; display:block; transform:scale(1.15);" alt="Product rotation GIF">
+      </div>
+      <div style="background:#0d0d0d; border-radius:8px; padding:1rem; border:1px solid var(--card-border); aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; overflow:visible;">
+        <img src="assets/sticker_dfyd_animated.gif" style="width:85%; height:85%; object-fit:contain; display:block; transform:scale(1.15);" alt="Dad Actually Wants This GIF">
+      </div>
+    </div>
+
+    <!-- whiteboard note -->
+    <div style="background:var(--surface); border-left:3px solid var(--cyan); border-radius:0 8px 8px 0; padding:1rem 1.5rem; margin-bottom:2.5rem;">
+      <div style="font-size:11px; color:var(--cyan); text-transform:uppercase; letter-spacing:.1em; font-weight:600; margin-bottom:.4rem;">Design decision</div>
+      <p style="font-size:14px; color:var(--gray-400); margin:0;">The handwritten whiteboard in-session (visible in the Father's Day stream screenshot) was an intentional choice over digital price stickers. Physical writing creates the perception that pricing is fluid and changing in real time — reducing the polished marketing feel and driving urgency through authenticity.</p>
+    </div>
+
+    <!-- CASABREWS -->
+    <p style="font-size:11px; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;">Casabrews · greenscreen setup and price system</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr 0.6fr; gap:1rem; margin-bottom:2.5rem; align-items:start;">
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/casabrews_greenscreen.jpg" style="width:100%; display:block;" alt="Casabrews greenscreen livestream scene">
+      </div>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/casabrews_live_scene.png" style="width:100%; display:block;" alt="Casabrews live studio scene">
+      </div>
+      <div style="border-radius:8px; overflow:hidden; border:1px solid var(--card-border);">
+        <img src="assets/sticker_casabrews_5418.png" style="width:100%; display:block;" alt="Casabrews CM5418 price sticker">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr>
+
+<!-- BACKGROUND -->
+<section id="background">
+  <div class="container">
+    <div class="section-label">Background</div>
+    <h2 style="font-size:1.8rem; margin-bottom:2rem;">Where this thinking comes from.</h2>
+    <div class="bg-grid">
+      <div class="bg-block">
+        <h4>Education</h4>
+        <ul>
+          <li>USC Annenberg, MS Applied Communication Research, 2026</li>
+          <li>Communication University of Zhejiang, BA Network and New Media</li>
+          <li>UC Berkeley Exchange · Chung-Ang University (Seoul) Exchange</li>
+        </ul>
+        <h4 style="margin-top:1.5rem;">Certifications</h4>
+        <ul>
+          <li>Google Analytics (GA4) Certified</li>
+          <li>Adobe Certified Photoshop</li>
+          <li>Bilingual: English and Mandarin</li>
+        </ul>
+      </div>
+      <div class="bg-block">
+        <h4>Prior Experience</h4>
+        <ul>
+          <li>Optwise Consulting · TikTok influencer analytics and creator outreach (200+ daily)</li>
+          <li>Shanghai AI Lab · Social media marketing, WeChat community management</li>
+          <li>Chinese Union (Vita Global) · Marketing Director, 50,000+ combined social reach</li>
+          <li>JOY Technology · Livestream e-commerce training TA, 60+ student interns</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="font-family:'Racing Sans One',cursive; font-weight:400; margin-top:2.5rem; margin-bottom:0.5rem;">Research</h3>
+    <p style="font-size:14px; color:var(--gray-400); margin-bottom:1rem;"><em>The Impact of AI-Generated Models and Transparency on Consumer Purchase Intentions</em> · WPA 2026, Accepted Poster. Factorial 2x2 experiment · N=159 · Stepwise regression R²=.65</p>
+    <div class="research-frame"><img src="assets/research_poster.png" alt="WPA 2026 research poster"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 style="font-size:2.2rem;">Let's work together.</h2>
+    <p>Open to TikTok platform, brand-side, and agency roles in LA.</p>
+    <div class="contact-links">
+      <a href="mailto:yuehanya@usc.edu" class="contact-link">yuehanya@usc.edu</a>
+      <a href="tel:+13239056234" class="contact-link">(323) 905-6234</a>
+      <a href="https://linkedin.com/in/yuehan-yan" class="contact-link" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<script>
+// GPM SVG tooltip
+document.querySelectorAll('.tip-trigger').forEach(function(el) {
+  el.addEventListener('mouseenter', function() {
+    var tip = document.getElementById('gpmTip');
+    if (!tip) return;
+    var week = this.getAttribute('data-week');
+    var s = parseFloat(this.getAttribute('data-s')).toFixed(2);
+    var w = parseFloat(this.getAttribute('data-w')).toFixed(2);
+    tip.innerHTML = '<strong>' + week + '</strong><br><span style="color:#25F4EE">Show GPM: ' + s + '</span><br><span style="color:#FE2C55">Watch GPM: ' + w + '</span>';
+    tip.style.display = 'block';
+    var cx = parseFloat(this.getAttribute('x')) + 22;
+    var wrap = tip.parentElement;
+    tip.style.left = Math.min(cx + 10, wrap.offsetWidth - 180) + 'px';
+    tip.style.top = '36px';
+  });
+  el.addEventListener('mouseleave', function() {
+    var tip = document.getElementById('gpmTip');
+    if (tip) tip.style.display = 'none';
+  });
+});
+
+// Framework carousel
+let fwCurrent = 0;
+const fwTotal = 4;
+function fwGo(n) {
+  document.getElementById('fw-' + fwCurrent).classList.remove('active');
+  document.getElementById('fd-' + fwCurrent).classList.remove('active');
+  fwCurrent = n;
+  document.getElementById('fw-' + fwCurrent).classList.add('active');
+  document.getElementById('fd-' + fwCurrent).classList.add('active');
+}
+function fwNext() { fwGo((fwCurrent + 1) % fwTotal); }
+function fwPrev() { fwGo((fwCurrent - 1 + fwTotal) % fwTotal); }
+// Hamburger nav
+const hamburger = document.getElementById('navHamburger');
+const drawer = document.getElementById('navDrawer');
+const showcaseToggle = document.getElementById('showcaseToggle');
+const showcaseSubmenu = document.getElementById('showcaseSubmenu');
+
+function closeNav() {
+  hamburger.classList.remove('open');
+  drawer.classList.remove('open');
+}
+
+hamburger.addEventListener('click', function(e) {
+  e.stopPropagation();
+  hamburger.classList.toggle('open');
+  drawer.classList.toggle('open');
+});
+
+showcaseToggle.addEventListener('click', function() {
+  showcaseToggle.classList.toggle('open');
+  showcaseSubmenu.classList.toggle('open');
+});
+
+document.addEventListener('click', function(e) {
+  if (!drawer.contains(e.target) && !hamburger.contains(e.target)) {
+    closeNav();
+  }
+});
+</script>
+</body>
+</html>
